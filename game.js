@@ -18,9 +18,39 @@ function note(message){
  clearTimeout(timer);$('#notice').textContent=message;speak(message)
  timer=setTimeout(()=>$('#notice').textContent='',1700)
 }
+function audioChannel(){
+ const Context=window.AudioContext||window.webkitAudioContext
+ if(!sound||!Context)return
+ if(!audio||audio.state==='closed')audio=new Context()
+ if(audio.state!=='running')audio.resume().catch(()=>note('Bitte schalte den Ton ein.'))
+ return audio
+}
+let hornGain
+function shipHorn(){
+ if(!sound){note('Schalte oben den Ton ein.');return}
+ const ctx=audioChannel()
+ if(!ctx){note('Ton ist hier nicht verfügbar.');return}
+ window.speechSynthesis?.cancel()
+ const now=ctx.currentTime
+ hornGain?.disconnect()
+ hornGain=ctx.createGain()
+ const volume=hornGain.gain
+ volume.setValueAtTime(0,now)
+ volume.linearRampToValueAtTime(.32,now+.055)
+ volume.setValueAtTime(.29,now+.87)
+ volume.linearRampToValueAtTime(0,now+1.15)
+ hornGain.connect(ctx.destination)
+ for(const hz of [196,247]){
+  const tone=ctx.createOscillator()
+  tone.type='triangle'
+  tone.frequency.setValueAtTime(hz*.96,now)
+  tone.frequency.linearRampToValueAtTime(hz,now+.09)
+  tone.connect(hornGain)
+  tone.start(now);tone.stop(now+1.16)
+ }
+}
 function beep(freq=520){
- if(!sound||!window.AudioContext)return
- audio??=new AudioContext()
+ if(!audioChannel())return
  const a=audio.createOscillator(),v=audio.createGain()
  a.frequency.value=freq;v.gain.value=.09
  v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.28)
@@ -37,7 +67,8 @@ function page(mode,title,html){
  $('.sound').onclick=e=>{
   sound=!sound;store('sound',sound?'on':'off')
   e.currentTarget.innerHTML=speaker();e.currentTarget.setAttribute('aria-pressed',sound)
-  if(sound)speak('Ton an');else window.speechSynthesis?.cancel()
+  if(sound){audioChannel();speak('Ton an')}
+  else{hornGain?.disconnect();window.speechSynthesis?.cancel()}
  }
 }
 function home(){

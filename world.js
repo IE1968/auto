@@ -17,7 +17,7 @@ function ride(i){
  if(saved[i].size!==toys[i].parts.length)return
  const ship=i===6,rocket=i===5,fly=i>=3&&i<=5
  const buttons=rocket?['left','right','down','up']:fly?['brake','go','down','up']:['brake','go',...i===0?[]:['special']]
- const labels={left:'Links',right:'Rechts',brake:'Bremsen',go:'Gas',up:'Hoch',down:'Runter',special:ship?'Hupe':i===1?'Springen':'Löschen'}
+ const labels={left:'Links',right:'Rechts',brake:'Bremsen',go:'Gas',up:'Hoch',down:'Runter',special:ship?'Horn':i===1?'Springen':'Löschen'}
  const signs={left:'←',right:'→',brake:'Ⅱ',go:'▶',up:'↑',down:'↓',special:ship?'♫':i===1?'↗':'💧'}
  page('ride',toys[i].name,`<div class="scene">
  <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice">
@@ -30,7 +30,7 @@ function ride(i){
  const keys=new Set(),held=new Map()
  const keymap={ArrowLeft:rocket?'left':'brake',ArrowRight:rocket?'right':'go',ArrowUp:fly?'up':'special',ArrowDown:fly?'down':'brake',' ':'special'}
  function press(k){
-  if(k==='special'&&ship){beep(196);beep(247)}
+  if(k==='special'&&ship)shipHorn()
   if(k==='special'&&i===1&&height===0)vy=550
   if(k==='special'&&i===2){spray=3;beep(680)}
   if(k==='special'&&i===2&&((distance+420)%1200<360||(distance+420)%1200>=510))note('Fahr näher ans Feuer.')
@@ -54,6 +54,7 @@ function ride(i){
  window.addEventListener('keydown',keyboard);window.addEventListener('keyup',keyboard);window.addEventListener('blur',clear)
  for(const b of document.querySelectorAll('[data-key]')){
   const k=b.dataset.key
+  if(ship&&k==='special'){b.onclick=shipHorn;continue}
   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.set(e.pointerId,k);press(k)}
   b.onlostpointercapture=e=>held.delete(e.pointerId)
   b.onclick=e=>{if(!e.detail){press(k);keys.add(k);setTimeout(()=>keys.delete(k),380)}}
