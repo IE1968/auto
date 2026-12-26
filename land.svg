@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#34b4ff"/><stop offset=".7" stop-color="#bcf5ff"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#bef148"/><stop offset="1" stop-color="#46b940"/></linearGradient>
+<g id="c"><path fill="#d7f5ff" d="M0 80Q-6 28 47 35C58 -27 154 -12 157 45Q207 33 211 81Q116 101 0 80"/><path fill="white" d="M0 72Q-6 24 48 32C58 -28 154 -16 157 40Q201 30 211 74Q117 91 0 72"/></g>
+<g id="t"><rect x="-9" y="-35" width="18" height="45" fill="#98623e"/><path d="M0 -155L-40 -86H-23L-54 -49H-32L-62 -14Q0 3 62 -14L32 -49H54L23 -86H40Z" fill="#168b70"/><path d="M0 -155L-40 -86H-23L-54 -49H-32L-62 -14L0 -18Z" fill="#33bc72"/></g>
+<g id="f"><path stroke="#fefcf0" stroke-width="15" stroke-linecap="round" d="M0 -9V9M-9 0H9"/><circle r="6" fill="#ffb400"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1400V900H0Z"/>
+<use href="#c" transform="translate(-65 130) scale(1.3)"/><use href="#c" transform="translate(200 66) scale(.6)"/><use href="#c" transform="translate(1110 130) scale(1.7)"/><use href="#c" transform="translate(962 58) scale(.55)"/>
+<path fill="#88d8ec" d="M0 580L129 369Q155 332 181 366L420 605L1180 525L1310 350Q1330 326 1349 355L1400 422V800H0"/>
+<path fill="#edfdff" d="M90 432L129 369Q155 332 181 366L241 428L180 404L159 428L136 403ZM1265 411L1310 350Q1330 326 1349 355L1398 419L1340 390L1318 406L1300 390Z"/>
+<path fill="#54c480" d="M0 528Q340 523 550 690Q1160 445 1400 503V900H0"/>
+<path fill="url(#grass)" d="M0 606Q420 548 800 731Q1100 562 1400 628V900H0"/>
+<use href="#t" transform="translate(19 658) scale(1.3)"/><use href="#t" transform="translate(112 632) scale(.8)"/><use href="#t" transform="translate(1296 657)"/><use href="#t" transform="translate(1386 670) scale(1.55)"/>
+<path fill="#506386" stroke="#fff9db" stroke-width="9" d="M-20 830Q630 690 1420 810V960H-20Z"/>
+<path stroke="#ffedbc" stroke-dasharray="71 51" stroke-width="11" fill="none" d="M0 892Q630 750 1400 869"/>
+<use href="#f" x="85" y="738"/><use href="#f" x="1363" y="741"/><use href="#f" transform="translate(1299 704) scale(.68)"/><use href="#f" transform="translate(137 717) scale(.6)"/>
+</svg>
